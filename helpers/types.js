@@ -88,9 +88,7 @@ types.verify = {
 		type: "string",
 		length: 11,
 		check(value) {
-			return typeof value === this.type && value.trim().length === this.length
-				? value.trim()
-				: null;
+			return typeof value === this.type && value.trim().length === 11 ? value.trim() : null;
 		},
 	},
 
