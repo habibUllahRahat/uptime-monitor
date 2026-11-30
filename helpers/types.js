@@ -36,7 +36,7 @@ types.verify = {
 			return typeof timeout === this.type &&
 				timeout > 0 &&
 				timeout < 5 &&
-				Number.isInteger(value)
+				Number.isInteger(timeout)
 				? timeout
 				: null;
 		},

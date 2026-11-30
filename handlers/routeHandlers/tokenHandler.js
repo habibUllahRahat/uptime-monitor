@@ -25,7 +25,6 @@ handler._token.post = (requestProperties, callback) => {
 			: null;
 	const phone =
 		typeof user.phone === "string" && user.phone.trim().length == 11 ? user.phone : null;
-
 	if (phone && password) {
 		lib.read("user", phone, (err, data) => {
 			if (!err && data) {
@@ -33,11 +32,14 @@ handler._token.post = (requestProperties, callback) => {
 				const hash = generateHash(password);
 				if (user.password === hash) {
 					lib.filesList("tokens", (err, files) => {
-						if (!err && files) {
+						if (!err) {
 							let temptoken = createRandomString(20);
-							while (files.includes(temptoken)) {
-								temptoken = createRandomString(20);
+							if (files && files.length > 0) {
+								while (files.includes(temptoken)) {
+									temptoken = createRandomString(20);
+								}
 							}
+							console.log({ phone, password, temptoken });
 							const tokenObj = {
 								phone,
 								id: temptoken,
